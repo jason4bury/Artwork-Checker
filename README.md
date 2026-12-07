@@ -6,7 +6,7 @@
 
 Finds films, shows and albums with missing or low-quality posters and cover art.
 
-![Version](https://img.shields.io/badge/version-v1.03-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Artwork-Checker)
+![Version](https://img.shields.io/badge/version-v1.04-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Artwork-Checker)
 
 
 ## ✨ Features
@@ -32,7 +32,7 @@ Artwork Checker is a PowerShell/WPF tool that finds the albums, artists, films a
 
 ## 📦 Installation
 
-1. Download `Artwork-Checker-v1.03.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `Artwork-Checker-v1.04.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **Artwork Checker.cmd** in the unzipped folder. It makes a **Artwork Checker** shortcut there and in the Start menu, and starts the tool. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 
 Nothing is installed and no Windows settings are changed. The shortcut runs the script with PowerShell's execution policy bypassed for that run only.
