@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Artwork Checker v<version>".
 $script:AppName     = 'Artwork Checker'
-$script:AppVersion  = '1.05'
+$script:AppVersion  = '1.06'
 $script:Description = 'PowerShell/WPF tool for finding missing or low-quality posters and cover art'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Artwork-Checker'
@@ -941,10 +941,11 @@ Artwork Checker finds albums, artists, films and shows whose pictures are missin
 
 SOURCES
 Sources... says where everything comes from: the music folders and the music picture folder, and for films and TV the media server (Jellyfin, Plex or Emby, with its address and API key or Plex token) and the picture folder for saved posters. Test checks the server answers. Under each picture folder are the names of the folders inside it: Album Pictures and Artist Pics, Movies and TV to begin with; change them to match your own.
+Add folder... picks a music folder and adds it to the list for This PC or the NAS, whichever is picked.
 Remove folder... takes a music folder off the list for This PC or the NAS, whichever is picked; press Save to keep that. The folder and its files stay where they are.
 
 MUSIC
-Scan (on the Music tab) looks through your music folders. Every folder with music files in it is an album; the folder above it is the artist. Music comes from this PC or the NAS, each with its own folders, chosen in Sources... Each album should have cover.jpg in its folder and a copy in <picture folder>\Album Pictures\<Artist>\<Artist> - <Album>.jpg (or in a folder named like the music folder, such as Compilations; the name may end with the year), both exactly 500 x 500. Each artist should have folder.jpg in <picture folder>\Artist Pics\<Artist>, and artist.jpg in its own folder; their size doesn't matter. An album with no cover.jpg whose tracks carry their own cover is marked as worth a look rather than missing.
+Scan (on the Music tab) looks through your music folders. Every folder with music files in it is an album; the folder above it is the artist. Music comes from this PC or the NAS, each with its own folders, chosen in Sources... Each album should have cover.jpg in its folder and a copy in <picture folder>\Album Pictures\<Artist>\<Artist> - <Album>.jpg (or in a folder named like the music folder, such as Compilations; the name may end with the year), both exactly 500 x 500. Each artist should have folder.jpg in <picture folder>\Artist Pics\<Artist>, and artist.jpg in its own folder; their size doesn't matter. Untick Check artist pictures too (in Sources...) to check album covers only. An album with no cover.jpg whose tracks carry their own cover is marked as worth a look rather than missing.
 
 FILMS AND TV
 Films and TV come from your media server (Jellyfin, Plex or Emby, chosen in Sources...), where their posters are kept. Scan on the Films or TV tab checks every film, show and season: a poster at least 600 pixels wide and poster-shaped, a background for films and shows, and a saved copy in the picture folder's Movies or TV folder. Save posters copies the posters that aren't saved yet from the server into those folders.
@@ -953,7 +954,7 @@ WHAT THE COLOURS MEAN
 Red: missing, unreadable or the wrong size. Amber: worth a look (not poster-shaped, no background, not saved yet, no artist.jpg, or a season using its show's poster). Green: fine.
 
 THE LIST
-Problems only hides the ones that are fine. Type in the search box to find an album, artist, film or show. Click a line to see its picture on the right; double-click to open its folder (music) or its page in the media server (films and TV). Export saves the list as a CSV file. It can also save the pictures as files in a folder you choose: on the Music tab the covers (and artist pictures), laid out as Album Pictures\<Artist>\<Artist> - <Album>.jpg and Artist Pics\<Artist>\folder.jpg; on the Films and TV tabs the posters (and backgrounds, ending in " - fanart.jpg"), in Movies and TV folders. The last scan is kept, so it shows again the next time you start.
+Problems only hides the ones that are fine. Type in the search box to find an album, artist, film or show. Click a line to see its picture on the right; double-click to open its folder (music) or its page in the media server (films and TV). Open folder does the same for the line you clicked (on the Films and TV tabs it is Open in Jellyfin, Plex or Emby, whichever you use). Open picture opens its picture full size. Export saves the list as a CSV file. It can also save the pictures as files in a folder you choose: on the Music tab the covers (and artist pictures), laid out as Album Pictures\<Artist>\<Artist> - <Album>.jpg and Artist Pics\<Artist>\folder.jpg; on the Films and TV tabs the posters (and backgrounds, ending in " - fanart.jpg"), in Movies and TV folders. Tick Replace pictures that are already there to save over pictures already in that folder; if it isn't ticked, those are left as they are. The last scan is kept, so it shows again the next time you start.
 
 SIZES
 Sources... also sets the cover size (500 x 500) and the smallest poster width (600).

@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.06] - 2026-12-25
+
+### Changed
+- **Help** now names every button: Add folder..., Check artist pictures too, Open folder, Open picture and Replace pictures that are already there.
+
 ## [1.05] - 2026-12-13
 
 ### Changed
