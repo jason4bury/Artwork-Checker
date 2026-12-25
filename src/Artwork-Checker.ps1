@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Artwork Checker v<version>".
 $script:AppName     = 'Artwork Checker'
-$script:AppVersion  = '1.06'
+$script:AppVersion  = '1.07'
 $script:Description = 'PowerShell/WPF tool for finding missing or low-quality posters and cover art'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Artwork-Checker'
@@ -954,7 +954,7 @@ WHAT THE COLOURS MEAN
 Red: missing, unreadable or the wrong size. Amber: worth a look (not poster-shaped, no background, not saved yet, no artist.jpg, or a season using its show's poster). Green: fine.
 
 THE LIST
-Problems only hides the ones that are fine. Type in the search box to find an album, artist, film or show. Click a line to see its picture on the right; double-click to open its folder (music) or its page in the media server (films and TV). Open folder does the same for the line you clicked (on the Films and TV tabs it is Open in Jellyfin, Plex or Emby, whichever you use). Open picture opens its picture full size. Export saves the list as a CSV file. It can also save the pictures as files in a folder you choose: on the Music tab the covers (and artist pictures), laid out as Album Pictures\<Artist>\<Artist> - <Album>.jpg and Artist Pics\<Artist>\folder.jpg; on the Films and TV tabs the posters (and backgrounds, ending in " - fanart.jpg"), in Movies and TV folders. Tick Replace pictures that are already there to save over pictures already in that folder; if it isn't ticked, those are left as they are. The last scan is kept, so it shows again the next time you start.
+Problems only hides the ones that are fine. Type in the search box to find an album, artist, film or show; Clear (or Esc) empties it. Click a line to see its picture on the right; double-click to open its folder (music) or its page in the media server (films and TV). Open folder does the same for the line you clicked (on the Films and TV tabs it is Open in Jellyfin, Plex or Emby, whichever you use). Open picture opens its picture full size. Export saves the list as a CSV file. It can also save the pictures as files in a folder you choose: on the Music tab the covers (and artist pictures), laid out as Album Pictures\<Artist>\<Artist> - <Album>.jpg and Artist Pics\<Artist>\folder.jpg; on the Films and TV tabs the posters (and backgrounds, ending in " - fanart.jpg"), in Movies and TV folders. Tick Replace pictures that are already there to save over pictures already in that folder; if it isn't ticked, those are left as they are. The last scan is kept, so it shows again the next time you start.
 
 SIZES
 Sources... also sets the cover size (500 x 500) and the smallest poster width (600).
@@ -1331,6 +1331,7 @@ STYLES
             <TextBox x:Name="TxtSearch" ToolTip="Find an album, artist, film or show"/>
             <TextBlock x:Name="TxtHint" Text="Search" Foreground="{Soft}" Margin="9,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
           </Grid>
+          <Button x:Name="BtnClearSearch" Content="Clear" Padding="10,0" Margin="8,0,0,0" IsEnabled="False" ToolTip="Empty the search box"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal">
           <RadioButton x:Name="TabMusic" Style="{StaticResource Tab}" GroupName="Tabs" IsChecked="True"/>
@@ -1742,7 +1743,7 @@ try {
     if ($icon) { $window.Icon = $icon }
     $ui = @{}
     foreach ($n in 'BtnSave', 'BtnSources', 'BtnScan', 'BtnExport', 'BtnLook', 'BtnHelp', 'BtnAbout', 'TxtStatus', 'TxtSummary', 'Progress',
-                   'ChkProblems', 'TxtSearch', 'TxtHint', 'TabMusic', 'TabFilms', 'TabTV', 'Grid', 'ColGroup', 'BtnOpen', 'BtnImage', 'TxtWhere', 'TxtPick', 'TxtNoPic', 'Preview') { $ui[$n] = $window.FindName($n) }
+                   'ChkProblems', 'TxtSearch', 'TxtHint', 'BtnClearSearch', 'TabMusic', 'TabFilms', 'TabTV', 'Grid', 'ColGroup', 'BtnOpen', 'BtnImage', 'TxtWhere', 'TxtPick', 'TxtNoPic', 'Preview') { $ui[$n] = $window.FindName($n) }
     $script:UI = $ui
     $setLook = { $ui.BtnLook.Content = switch ($script:Settings.Look) { 'Dark' { 'Look: Dark' } 'System' { 'Look: Auto' } default { 'Look: Light' } } }
     & $setLook
@@ -1762,7 +1763,9 @@ try {
     $ui.BtnImage.Add_Click({ Invoke-Safely { Open-Item -Picture } })
     foreach ($t in 'TabMusic', 'TabFilms', 'TabTV') { $ui[$t].Add_Checked({ $script:Settings.Tab = (Get-CurrentTab); Update-View }) }
     $ui.ChkProblems.Add_Click({ Update-View })
-    $ui.TxtSearch.Add_TextChanged({ $ui.TxtHint.Visibility = if ($ui.TxtSearch.Text) { 'Collapsed' } else { 'Visible' }; Update-View })
+    $ui.TxtSearch.Add_TextChanged({ $ui.TxtHint.Visibility = if ($ui.TxtSearch.Text) { 'Collapsed' } else { 'Visible' }; $ui.BtnClearSearch.IsEnabled = [bool]$ui.TxtSearch.Text; Update-View })
+    $ui.BtnClearSearch.Add_Click({ $ui.TxtSearch.Clear(); [void]$ui.TxtSearch.Focus() })
+    $ui.TxtSearch.Add_PreviewKeyDown({ param($s, $e) if ($e.Key -eq 'Escape' -and $ui.TxtSearch.Text) { $e.Handled = $true; $ui.TxtSearch.Clear() } })
     $ui.Grid.Add_SelectionChanged({ Invoke-Safely { Show-Preview } })
     $ui.Grid.Add_MouseDoubleClick({ Invoke-Safely { Open-Item } })
     $ui.Grid.ItemsSource = $script:Items

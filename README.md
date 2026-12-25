@@ -6,7 +6,7 @@
 
 Finds films, shows and albums with missing or low-quality posters and cover art.
 
-![Version](https://img.shields.io/badge/version-v1.06-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Artwork-Checker)
+![Version](https://img.shields.io/badge/version-v1.07-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Artwork-Checker)
 
 
 ## ✨ Features
@@ -15,7 +15,7 @@ Artwork Checker is a PowerShell/WPF tool that finds the albums, artists, films a
 
 - **Music** (from your music folders): every album needs `cover.jpg` in its folder and a copy in `<picture folder>\Album Pictures\<Artist>\<Artist> - <Album>.jpg` (or a folder named like the music folder, such as `Compilations`; the name may end with the year), both exactly 500 x 500. Every artist needs `folder.jpg` in `<picture folder>\Artist Pics\<Artist>` and `artist.jpg` in its own folder, at any size. An album with no cover file whose tracks carry their own cover is marked as worth a look.
 - **Films and TV** (from Jellyfin, Plex or Emby, where their posters are kept): every film, show and season is checked for a poster at least 600 pixels wide and poster-shaped, a background picture, and a saved copy in the picture folder's `Movies` or `TV` folder. **Save posters** copies the missing ones from the server.
-- **Red, amber, green**: missing or too small, worth a look, fine. **Problems only** hides the fine ones; search finds an album, artist, film or show.
+- **Red, amber, green**: missing or too small, worth a look, fine. **Problems only** hides the fine ones; search finds an album, artist, film or show (with a Clear button).
 - **See the picture** on the right; open the folder (music) or the item's page in the server (films and TV) with a double-click.
 - Only the first few bytes of each picture are read, so a scan of about 8,000 albums and artists on the NAS takes about four minutes, in the background. The last scan is kept for the next start; **Export...** saves the list as a CSV file, or the pictures as files in a folder you choose: on the Music tab the covers (and artist pictures) from your music folders, laid out like the picture folder (`Album Pictures\<Artist>\<Artist> - <Album>.jpg`, `Artist Pics\<Artist>\folder.jpg`); on the Films and TV tabs every poster (and background) from the server.
 - Light and dark looks, Help and an About box.
@@ -32,7 +32,7 @@ Artwork Checker is a PowerShell/WPF tool that finds the albums, artists, films a
 
 ## 📦 Installation
 
-1. Download `Artwork-Checker-v1.06.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
+1. Download `Artwork-Checker-v1.07.zip` from the [latest release](../../releases/latest) and unzip it wherever you like to keep it.
 2. Double-click **Artwork Checker.cmd** in the unzipped folder. It makes a **Artwork Checker** shortcut there and in the Start menu, and starts the tool. From then on, use the shortcut, the Start menu or a pinned taskbar button.
 
 Nothing is installed and no Windows settings are changed. The shortcut runs the script with PowerShell's execution policy bypassed for that run only.

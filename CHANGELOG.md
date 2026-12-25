@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.07] - 2026-12-25
+
+### Added
+- **Clear** button beside the search box above the list (Esc does the same).
+
 ## [1.06] - 2026-12-25
 
 ### Changed
