@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Artwork Checker v<version>".
 $script:AppName     = 'Artwork Checker'
-$script:AppVersion  = '1.07'
+$script:AppVersion  = '1.08'
 $script:Description = 'PowerShell/WPF tool for finding missing or low-quality posters and cover art'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Artwork-Checker'
@@ -295,7 +295,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }   # no Windows look setting to read: use the light look
         }
         default { return $false }
     }
@@ -590,7 +590,7 @@ public static class AcImage {
     // Size of a picture held in memory (from the media server).
     public static int[] SizeOf(byte[] b) {
         string tmp = Path.GetTempFileName();
-        try { File.WriteAllBytes(tmp, b); return Size(tmp); } finally { try { File.Delete(tmp); } catch { } }
+        try { File.WriteAllBytes(tmp, b); return Size(tmp); } finally { try { File.Delete(tmp); } catch { /* best effort: a temp file left behind does no harm */ } }
     }
 
     // True when a music file carries its own cover picture (MP3 ID3 APIC, FLAC PICTURE, M4A covr).
@@ -685,7 +685,7 @@ $script:MusicScan = {
         return $null
     }
 
-    function Get-Size([string]$Path) { try { return [AcImage]::Size($Path) } catch { return $null } }
+    function Get-Size([string]$Path) { try { return [AcImage]::Size($Path) } catch { return $null <# a picture that can't be read has no size (runs for every album, so not logged) #> } }
 
     try {
         $rootSet = @($Roots | ForEach-Object { $_.TrimEnd('\') })
@@ -750,7 +750,7 @@ $script:MusicScan = {
                 elseif (-not $pic.Named) { $problems.Add("Cover isn't named cover.jpg"); $sev = [Math]::Max($sev, 1) }
             } else {
                 $embedded = $false
-                try { $embedded = [AcImage]::HasEmbeddedArt($hasAudio) } catch { $embedded = $false }
+                try { $embedded = [AcImage]::HasEmbeddedArt($hasAudio) } catch { $embedded = $false }   # a file that can't be read counts as having no picture inside
                 if ($embedded) { $problems.Add('No cover.jpg (the tracks carry their own)'); $sev = [Math]::Max($sev, 1) }
                 else { $problems.Add('No cover.jpg'); $sev = 2 }
             }
