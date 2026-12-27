@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Artwork Checker v<version>".
 $script:AppName     = 'Artwork Checker'
-$script:AppVersion  = '1.08'
+$script:AppVersion  = '1.09'
 $script:Description = 'PowerShell/WPF tool for finding missing or low-quality posters and cover art'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Artwork-Checker'
@@ -936,50 +936,135 @@ $script:SaveScan = {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Artwork Checker finds albums, artists, films and shows whose pictures are missing or not right, both where your media lives and in your picture folders. Fix them, then scan again.
+## Sources
+Sources... says where everything comes from: the music folders and the music picture folder, and for films and TV the media server (Jellyfin, Plex or Emby, with its address and API key or Plex token) and the picture folder for saved posters.
+- Test checks the server answers.
+- Under each picture folder are the names of the folders inside it: Album Pictures and Artist Pics, Movies and TV to begin with; change them to match your own.
+- Add folder... picks a music folder and adds it to the list for This PC or the NAS, whichever is picked.
+- Remove folder... takes a music folder off the list for This PC or the NAS, whichever is picked; press Save to keep that. The folder and its files stay where they are.
 
-SOURCES
-Sources... says where everything comes from: the music folders and the music picture folder, and for films and TV the media server (Jellyfin, Plex or Emby, with its address and API key or Plex token) and the picture folder for saved posters. Test checks the server answers. Under each picture folder are the names of the folders inside it: Album Pictures and Artist Pics, Movies and TV to begin with; change them to match your own.
-Add folder... picks a music folder and adds it to the list for This PC or the NAS, whichever is picked.
-Remove folder... takes a music folder off the list for This PC or the NAS, whichever is picked; press Save to keep that. The folder and its files stay where they are.
+=== Music
+## Scanning your music
+Scan (on the Music tab) looks through your music folders. Every folder with music files in it is an album; the folder above it is the artist. Music comes from this PC or the NAS, each with its own folders, chosen in Sources...
+## What it checks
+- Each album should have cover.jpg in its folder and a copy in <picture folder>\Album Pictures\<Artist>\<Artist> - <Album>.jpg (or in a folder named like the music folder, such as Compilations; the name may end with the year), both exactly 500 x 500.
+- Each artist should have folder.jpg in <picture folder>\Artist Pics\<Artist>, and artist.jpg in its own folder; their size doesn't matter.
+- Untick Check artist pictures too (in Sources...) to check album covers only.
+- An album with no cover.jpg whose tracks carry their own cover is marked as worth a look rather than missing.
 
-MUSIC
-Scan (on the Music tab) looks through your music folders. Every folder with music files in it is an album; the folder above it is the artist. Music comes from this PC or the NAS, each with its own folders, chosen in Sources... Each album should have cover.jpg in its folder and a copy in <picture folder>\Album Pictures\<Artist>\<Artist> - <Album>.jpg (or in a folder named like the music folder, such as Compilations; the name may end with the year), both exactly 500 x 500. Each artist should have folder.jpg in <picture folder>\Artist Pics\<Artist>, and artist.jpg in its own folder; their size doesn't matter. Untick Check artist pictures too (in Sources...) to check album covers only. An album with no cover.jpg whose tracks carry their own cover is marked as worth a look rather than missing.
+=== Films and TV
+## Where they come from
+Films and TV come from your media server (Jellyfin, Plex or Emby, chosen in Sources...), where their posters are kept.
+## What it checks
+Scan on the Films or TV tab checks every film, show and season:
+- A poster at least 600 pixels wide and poster-shaped.
+- A background for films and shows.
+- A saved copy in the picture folder's Movies or TV folder.
+## Saving posters
+Save posters copies the posters that aren't saved yet from the server into those folders.
 
-FILMS AND TV
-Films and TV come from your media server (Jellyfin, Plex or Emby, chosen in Sources...), where their posters are kept. Scan on the Films or TV tab checks every film, show and season: a poster at least 600 pixels wide and poster-shaped, a background for films and shows, and a saved copy in the picture folder's Movies or TV folder. Save posters copies the posters that aren't saved yet from the server into those folders.
+=== The list
+## What the colours mean
+- Red: missing, unreadable or the wrong size.
+- Amber: worth a look (not poster-shaped, no background, not saved yet, no artist.jpg, or a season using its show's poster).
+- Green: fine.
+## Finding and opening
+- Problems only hides the ones that are fine.
+- Type in the search box to find an album, artist, film or show; Clear (or Esc) empties it.
+- Click a line to see its picture on the right; double-click to open its folder (music) or its page in the media server (films and TV).
+- Open folder does the same for the line you clicked (on the Films and TV tabs it is Open in Jellyfin, Plex or Emby, whichever you use).
+- Open picture opens its picture full size.
+The last scan is kept, so it shows again the next time you start.
+## Export
+Export saves the list as a CSV file. It can also save the pictures as files in a folder you choose:
+- On the Music tab the covers (and artist pictures), laid out as Album Pictures\<Artist>\<Artist> - <Album>.jpg and Artist Pics\<Artist>\folder.jpg.
+- On the Films and TV tabs the posters (and backgrounds, ending in " - fanart.jpg"), in Movies and TV folders.
+- Tick Replace pictures that are already there to save over pictures already in that folder; if it isn't ticked, those are left as they are.
 
-WHAT THE COLOURS MEAN
-Red: missing, unreadable or the wrong size. Amber: worth a look (not poster-shaped, no background, not saved yet, no artist.jpg, or a season using its show's poster). Green: fine.
-
-THE LIST
-Problems only hides the ones that are fine. Type in the search box to find an album, artist, film or show; Clear (or Esc) empties it. Click a line to see its picture on the right; double-click to open its folder (music) or its page in the media server (films and TV). Open folder does the same for the line you clicked (on the Films and TV tabs it is Open in Jellyfin, Plex or Emby, whichever you use). Open picture opens its picture full size. Export saves the list as a CSV file. It can also save the pictures as files in a folder you choose: on the Music tab the covers (and artist pictures), laid out as Album Pictures\<Artist>\<Artist> - <Album>.jpg and Artist Pics\<Artist>\folder.jpg; on the Films and TV tabs the posters (and backgrounds, ending in " - fanart.jpg"), in Movies and TV folders. Tick Replace pictures that are already there to save over pictures already in that folder; if it isn't ticked, those are left as they are. The last scan is kept, so it shows again the next time you start.
-
-SIZES
+=== More
+## Sizes
 Sources... also sets the cover size (500 x 500) and the smallest poster width (600).
-
-LOOK
+## Look
 The Look button switches between Light, Dark and the same as Windows, from the next start.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="660" Height="600" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="HelpText" TextWrapping="Wrap" LineHeight="20"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@.Replace('STYLES', $script:Styles)
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $w.FindName('HelpText').Text = $script:HelpText
+    $pages = [ordered]@{}
+    $name = ''
+    foreach ($line in ($script:HelpText -split "`r?`n")) {
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
+    }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }

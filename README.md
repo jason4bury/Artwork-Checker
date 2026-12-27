@@ -6,7 +6,7 @@
 
 Finds films, shows and albums with missing or low-quality posters and cover art.
 
-![Version](https://img.shields.io/badge/version-v1.08-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Artwork-Checker)
+![Version](https://img.shields.io/badge/version-v1.09-blue) ![Platform](https://img.shields.io/badge/platform-Windows-0078D6) ![PowerShell](https://img.shields.io/badge/PowerShell-5.1-5391FE) ![Licence](https://img.shields.io/badge/licence-MIT-green) ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Artwork-Checker)
 
 
 ## ✨ Features
