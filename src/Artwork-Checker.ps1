@@ -26,7 +26,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Artwork Checker v<version>".
 $script:AppName     = 'Artwork Checker'
-$script:AppVersion  = '1.09'
+$script:AppVersion  = '1.10'
 $script:Description = 'PowerShell/WPF tool for finding missing or low-quality posters and cover art'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Artwork-Checker'
@@ -989,6 +989,8 @@ Export saves the list as a CSV file. It can also save the pictures as files in a
 Sources... also sets the cover size (500 x 500) and the smallest poster width (600).
 ## Look
 The Look button switches between Light, Dark and the same as Windows, from the next start.
+## Opening Help
+Press F1 (or the Help button) to open this Help.
 '@
 
 function Show-Help {
@@ -1393,7 +1395,7 @@ STYLES
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
           <Button x:Name="BtnExport" Content="Export..." ToolTip="Save the list as a CSV file, or the covers, artist pictures, posters and backgrounds as picture files"/>
           <Button x:Name="BtnLook"/>
-          <Button x:Name="BtnHelp" Content="Help"/>
+          <Button x:Name="BtnHelp" Content="Help" ToolTip="Help (F1)"/>
           <Button x:Name="BtnAbout" Content="About" Margin="0"/>
         </StackPanel>
         <TextBlock x:Name="TxtStatus" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{Soft}"/>
@@ -1839,6 +1841,7 @@ try {
         Set-Status 'Look saved. It is used the next time the app starts.'
     })
     $ui.BtnHelp.Add_Click({ Show-Help })
+    $window.Add_PreviewKeyDown({ param($s, $e) if ($e.Key -eq 'F1') { $e.Handled = $true; Show-Help } })
     $ui.BtnAbout.Add_Click({ Show-About -Owner $window })
     $ui.BtnSources.Add_Click({ Invoke-Safely { Show-Sources } })
     $ui.BtnSave.Add_Click({ Invoke-Safely { Start-Save } })
